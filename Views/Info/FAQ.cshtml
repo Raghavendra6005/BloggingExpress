@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Your Blog Name</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            color: black;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .faq-item {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .faq-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+
+        .faq-question {
+            font-weight: bold;
+            color: #3498db;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .faq-answer {
+            display: none;
+            color: #555;
+        }
+
+            .faq-answer.show {
+                display: block;
+            }
+
+        a {
+            color: #e74c3c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+            a:hover {
+                color: #c0392b;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Frequently Asked Questions</h1>
+
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">What topics does this blog cover?</div>
+                <div class="faq-answer">
+                    <p>Our blog covers a wide range of topics including technology, lifestyle, travel, personal development, and current events. We aim to provide valuable insights, tips, and discussions on these subjects to help our readers stay informed and inspired.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How often is new content published?</div>
+                <div class="faq-answer">
+                    <p>We publish new articles three times a week: on Mondays, Wednesdays, and Fridays. You can subscribe to our newsletter to stay updated on the latest posts and never miss an article.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I contribute to the blog?</div>
+                <div class="faq-answer">
+                    <p>Yes, we welcome guest contributions! Please visit our <a href="#">Write for Us</a> page for more information on how to submit your articles. We're always looking for fresh perspectives and expert insights.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How can I contact the blog owners?</div>
+                <div class="faq-answer">
+                    <p>You can reach us through our <a href="#">Contact Page</a> or by emailing us at contact@yourblog.com. We typically respond within 24-48 hours.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Do you offer sponsored content or advertising opportunities?</div>
+                <div class="faq-answer">
+                    <p>Yes, we do offer sponsored content and advertising opportunities. Please visit our <a href="#">Advertising</a> page for more information on our rates and guidelines. We carefully select our partners to ensure relevance for our audience.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How can I subscribe to your newsletter?</div>
+                <div class="faq-answer">
+                    <p>You can subscribe to our newsletter by entering your email address in the subscription box located in the sidebar of our blog. You'll receive weekly updates with our latest articles and exclusive content.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Is my personal information safe?</div>
+                <div class="faq-answer">
+                    <p>We take your privacy seriously. All personal information is handled in accordance with our <a href="#">Privacy Policy</a>. We use industry-standard security measures to protect your data and never share it with third parties without your consent.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I request a specific topic to be covered?</div>
+                <div class="faq-answer">
+                    <p>Absolutely! We love hearing from our readers. You can suggest topics through our <a href="#">Contact Page</a> or by leaving a comment on any of our blog posts. We consider all reader suggestions when planning our content calendar.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Do you have a mobile app?</div>
+                <div class="faq-answer">
+                    <p>Currently, we don't have a mobile app, but our website is fully responsive and optimized for mobile devices. You can easily read our content on any smartphone or tablet by visiting our website through your mobile browser.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How can I follow you on social media?</div>
+                <div class="faq-answer">
+                    <p>You can follow us on <a href="#">Facebook</a>, <a href="#">Twitter</a>, and <a href="#">Instagram</a>. We regularly share our latest articles, behind-the-scenes content, and engage with our community on these platforms.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.classList.toggle('show');
+            });
+        });</script>
+</body>
+</html>

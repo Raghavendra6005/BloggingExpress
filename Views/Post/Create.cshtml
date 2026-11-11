@@ -1,0 +1,46 @@
+﻿@model BlogDemo.Models.Post
+
+@{
+    ViewBag.Title = "Create Post";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">Create Post</h1>
+        <form action="" method="post" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-4">
+                <label for="Title" class="block text-gray-700 text-sm font-bold mb-2">Title</label>
+                @Html.TextBoxFor(model => model.Title, new { @class = "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" })
+                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-red-500 text-xs italic" })
+            </div>
+
+            <div class="mb-4">
+                <label for="Content" class="block text-gray-700 text-sm font-bold mb-2">Content</label>
+                @Html.TextAreaFor(model => model.Content, new { @class = "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline", rows = "6" })
+                @Html.ValidationMessageFor(model => model.Content, "", new { @class = "text-red-500 text-xs italic" })
+            </div>
+
+            <div class="mb-4">
+                <label for="Category" class="block text-gray-700 text-sm font-bold mb-2">Category</label>
+                @Html.EnumDropDownListFor(model => model.Category, new { @class = "shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" })
+            </div>
+
+            <div class="flex items-center justify-between">
+                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Create Post
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

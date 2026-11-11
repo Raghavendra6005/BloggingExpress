@@ -1,0 +1,184 @@
+﻿@model BlogDemo.Models.Post
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Details</title>
+    <script src="https://cdnjs.cloundflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <style>
+        .keep {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container1 {
+            max-width: 1500px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .hh1 {
+            text-align: center;
+            color: #4a4a4a;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .hh2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .content {
+            line-height: 1.6;
+            color: #34495e;
+        }
+
+        .likes {
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 20px 0;
+        }
+
+        .comments-header {
+            text-align: center;
+            color: #2980b9;
+            margin-top: 40px;
+        }
+
+        .comment-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .comment {
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .comment-content {
+            flex-grow: 1;
+        }
+
+        .comment-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .comment-date {
+            font-size: 0.8em;
+            color: #7f8c8d;
+        }
+
+        .delete-btn {
+            background-color: transparent;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+            .delete-btn:hover {
+                color: #c0392b;
+            }
+
+        .no-comments {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="keep">
+    <div class="container1">
+        <h1 class="hh1" id="post-details-header"></h1>
+        <h2 class="hh2">@Model.Title</h2>
+        <p class="content">@Model.Content</p>
+        
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+
+                <div style="flex: 1; text-align: left;">
+                    <p class="likes">@Model.Likes.Count Likes</p>
+                </div>
+                <div style="flex: 2; text-align: right;">
+                    <p class="likes">@Model.Shares.Count Shares</p>
+                </div>
+            </div>
+
+
+                <h3 class="comments-header">Comments</h3>
+                @if (Model.Comments.Any())
+                {
+                    <ul class="comment-list">
+                        @foreach (var comment in Model.Comments)
+                        {
+                            <li class="comment">
+                                <div class="comment-content">
+                                    <div class="comment-meta">
+                                        <span class="comment-author">@comment.User.FirstName @comment.User.LastName</span>
+                                        <span class="comment-date">@comment.CreatedAt.ToString("MMM d, yyyy @ h:mm tt")</span>
+                                    </div>
+                                    <p>@comment.Content</p>
+                                </div>
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    using (Html.BeginForm("DeleteComment", "Author", new { }, FormMethod.Post, new { style = "display:inline;" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        @Html.Hidden("CommentId", comment.Id)
+                                        @Html.Hidden("PostId", Model.Id)
+                                        <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to delete this comment?');">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    }
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="no-comments">No comments yet.</p>
+                }
+            </div>
+
+            <script>
+                $(document).ready(function () {
+                    const text = "Post Details";
+                    const header = $("#post-details-header");
+                    let i = 0;
+
+                    function typeWriter() {
+                        if (i < text.length) {
+                            header.text(header.text() + text.charAt(i));
+                            i++;
+                            setTimeout(typeWriter, 100);
+                        }
+                    }
+
+                    typeWriter();
+                });
+            </script>
+</body>
+</html>

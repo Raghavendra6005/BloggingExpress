@@ -1,0 +1,39 @@
+﻿@model BlogDemo.Models.Post
+
+@{
+    ViewBag.Title = "Manage Comments";
+}
+
+<h2>Manage Comments</h2>
+
+<div>
+    <h4>@Model.Title</h4>
+    <p>Created At: @Model.CreatedAt</p>
+    <p>Updated At: @Model.UpdatedAt</p>
+</div>
+
+<h3>Comments</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Content</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var comment in Model.Comments)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => comment.Content)</td>
+                <td>@Html.DisplayFor(modelItem => comment.CreatedAt)</td>
+                <td>
+                    <!-- Add actions to manage comments if necessary -->
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })

@@ -1,0 +1,41 @@
+﻿@model IEnumerable<BlogDemo.Models.Post>
+
+@{
+    ViewBag.Title = "Posts";
+}
+
+<h2>Posts</h2>
+
+<p>
+    @Html.ActionLink("Create New Post", "Create")
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var post in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => post.Title)</td>
+                <td>@Html.DisplayFor(modelItem => post.Author.UserName)</td>
+                <td>@Html.DisplayFor(modelItem => post.CreatedAt)</td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = post.Id }) |
+                    @Html.ActionLink("Edit", "Edit", new { id = post.Id }) |
+                    @using (Html.BeginForm("Delete", "Post", new { id = post.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this item?');" />
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

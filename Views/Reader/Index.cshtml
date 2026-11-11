@@ -1,0 +1,814 @@
+﻿@model IEnumerable<BlogDemo.Models.Post>
+
+
+
+@{
+
+    ViewBag.Title = "Published Posts";
+
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Art.Design Blog</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script src="https://cdnjs.cloundflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+
+
+    <style>
+
+
+    :root {
+
+      --Playfair: 'Playfair Display', serif;
+
+      --Quicksand: 'Quicksand', sans-serif;
+
+      --Roboto: 'Roboto', sans-serif;
+
+      --dark: #3c393d;
+
+      --exDark: #2b2b2b;
+
+  }
+
+
+
+  * {
+
+      padding: 0;
+
+      margin: 0;
+
+      font-family: var(--Quicksand);
+
+  }
+
+
+
+  body {
+
+      line-height: 1.4;
+
+      color: var(--dark);
+
+  }
+
+
+
+  img {
+
+      width: 100%;
+
+      display: block;
+
+  }
+
+
+
+  .container {
+
+      max-width: 1320px;
+
+      margin: 0 auto;
+
+      padding: 0 1.2rem;
+
+  }
+
+
+
+  /* header */
+
+    header {
+
+        min-height: 100vh;
+
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),url(images/banner-bg.png) center/cover no-repeat fixed;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: stretch;
+
+    }
+
+
+
+  .navbar {
+
+      background: rgba(0, 0, 0, 0.6);
+
+      padding: 1.2rem;
+
+  }
+
+
+
+  .navbar-brand {
+
+      color: #fff;
+
+      font-size: 2rem;
+
+      display: block;
+
+      text-align: center;
+
+      text-decoration: none;
+
+      font-family: var(--Playfair);
+
+      letter-spacing: 1px;
+
+  }
+
+
+
+  .navbar-nav {
+
+      padding: 0.8rem 0 0.2rem 0;
+
+      text-align: center;
+
+  }
+
+
+
+  .navbar-nav a {
+
+      text-transform: uppercase;
+
+      font-family: var(--Roboto);
+
+      letter-spacing: 1px;
+
+      font-weight: 500;
+
+      color: #fff;
+
+      text-decoration: none;
+
+      display: inline-block;
+
+      padding: 0.4rem 0.1rem;
+
+      letter-spacing: 3px;
+
+      transition: opacity 0.5s ease;
+
+  }
+
+
+
+  .navbar-nav a:hover {
+
+      opacity: 0.7;
+
+  }
+
+
+
+    .banner {
+
+        flex: 1;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        text-align: center;
+
+        color: #fff;
+
+        background-image: url('@Url.Content("~/images/banner-bg")');
+
+    }
+
+
+
+  .banner-title {
+
+      font-size: 3rem;
+
+      font-family: var(--Playfair);
+
+      line-height: 1.2;
+
+  }
+
+
+
+  .banner-title span {
+
+      font-family: var(--Playfair);
+
+      color: var(--exDark);
+
+  }
+
+
+
+  .banner p {
+
+      padding: 1rem 0 2rem 0;
+
+      font-size: 1.2rem;
+
+      text-transform: capitalize;
+
+      font-family: var(--Roboto);
+
+      font-weight: 300;
+
+      word-spacing: 2px;
+
+  }
+
+
+
+  .banner form {
+
+      background: #fff;
+
+      border-radius: 2rem;
+
+      padding: 0.6rem 1rem;
+
+      display: flex;
+
+      justify-content: space-between;
+
+  }
+
+
+
+  .search-input {
+
+      font-family: var(--Roboto);
+
+      font-size: 1.1rem;
+
+      width: 100%;
+
+      outline: 0;
+
+      padding: 0.6rem 0;
+
+      border: none;
+
+  }
+
+
+
+  .search-input::placeholder {
+
+      text-transform: capitalize;
+
+  }
+
+
+
+  .search-btn {
+
+      width: 40px;
+
+      font-size: 1.1rem;
+
+      color: var(--dark);
+
+      border: none;
+
+      background: transparent;
+
+      outline: 0;
+
+      cursor: pointer;
+
+  }
+
+
+
+  /* design */
+
+  .design {
+
+      padding: 4.5rem 0;
+
+  }
+
+
+
+  .title {
+
+      text-align: center;
+
+      padding: 1rem 0;
+
+  }
+
+
+
+  .title h2 {
+
+      font-family: var(--Playfair);
+
+      font-size: 2.4rem;
+
+  }
+
+
+
+  .title p {
+
+      text-transform: uppercase;
+
+      padding: 0.6rem 0;
+
+  }
+
+
+
+  .design-content {
+
+      margin: 2rem 0;
+
+  }
+
+
+
+  .design-item {
+
+      cursor: pointer;
+
+      margin: 1.5rem 0;
+
+  }
+
+
+
+  .design-img {
+
+      position: relative;
+
+      overflow: hidden;
+
+  }
+
+
+
+  .design-img::after {
+
+      position: absolute;
+
+      content: "";
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      background: rgba(0, 0, 0, 0.3);
+
+  }
+
+
+
+  .design-img img {
+
+      transition: all 0.5s ease;
+
+  }
+
+
+
+  .design-item:hover img {
+
+      transform: scale(1.2);
+
+  }
+
+
+
+  .design-img span:first-of-type {
+
+      position: absolute;
+
+      z-index: 1;
+
+      top: 10px;
+
+      left: 10px;
+
+      background: var(--exDark);
+
+      color: #fff;
+
+      padding: 0.25rem 1rem;
+
+  }
+
+
+
+  .design-img span:last-of-type {
+
+      position: absolute;
+
+      z-index: 1;
+
+      bottom: 10px;
+
+      right: 10px;
+
+      color: #fff;
+
+      font-weight: 700;
+
+      font-size: 1.1rem;
+
+  }
+
+
+
+  .design-title {
+
+      padding: 1rem;
+
+      font-size: 1.2rem;
+
+      text-align: center;
+
+      width: 70%;
+
+      margin: 0 auto;
+
+  }
+
+
+
+  .design-title a {
+
+      color: var(--dark);
+
+      text-decoration: none;
+
+      text-transform: capitalize;
+
+      font-family: var(--Playfair);
+
+  }
+
+
+
+  /* blog */
+
+  .blog {
+
+      background: #f9f9f9;
+
+      padding: 4.5rem 0;
+
+  }
+
+
+
+  .blog-content {
+
+      margin: 2rem 0;
+
+  }
+
+
+
+  .blog-img {
+
+      position: relative;
+
+  }
+
+
+
+  .blog-img span {
+
+      position: absolute;
+
+      bottom: 10px;
+
+      right: 10px;
+
+      background: var(--exDark);
+
+      color: #fff;
+
+      font-size: 1.4rem;
+
+      padding: 0.3rem 0.6rem;
+
+  }
+
+
+
+  .blog-text {
+
+      margin: 2.2rem 0;
+
+      padding: 0 1rem;
+
+  }
+
+
+
+  .blog-text span {
+
+      font-weight: 300;
+
+      display: block;
+
+      padding-bottom: 0.5rem;
+
+  }
+
+
+
+  .blog-text h2 {
+
+      font-family: var(--Playfair);
+
+      padding: 1rem 0;
+
+      font-size: 1.65rem;
+
+      font-weight: 500;
+
+  }
+
+
+
+  .blog-text p {
+
+      font-weight: 300;
+
+      font-size: 1.1rem;
+
+      opacity: 0.9;
+
+      padding-bottom: 1.2rem;
+
+  }
+
+
+
+  .blog-text a {
+
+      font-family: var(--Roboto);
+
+      font-size: 1.1rem;
+
+      text-decoration: none;
+
+      color: var(--dark);
+
+      display: inline-block;
+
+      background: var(--dark);
+
+      color: #fff;
+
+      padding: 0.55rem 1.2rem;
+
+      transition: all 0.5s ease;
+
+  }
+
+
+
+  .blog-text a:hover {
+
+      background: var(--exDark);
+
+  }
+
+
+
+  /* about */
+
+  .about {
+
+      padding: 4.5rem 0;
+
+  }
+
+
+
+  .about-text {
+
+      margin: 2rem 0;
+
+  }
+
+
+
+  .about-text > p {
+
+      font-size: 1.1rem;
+
+      padding: 0.6rem 0;
+
+      opacity: 0.8;
+
+  }
+
+
+
+  /* footer */
+
+  footer {
+
+      background: var(--exDark);
+
+      color: #fff;
+
+      text-align: center;
+
+      padding: 2rem 0;
+
+  }
+
+
+
+  .social-links {
+
+      display: flex;
+
+      justify-content: center;
+
+      margin-bottom: 1.4rem;
+
+  }
+
+
+
+  .social-links a {
+
+      border: 2px solid #fff;
+
+      color: #fff;
+
+      display: block;
+
+      width: 40px;
+
+      height: 40px;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      border-radius: 50%;
+
+      text-decoration: none;
+
+      margin: 0 0.3rem;
+
+      transition: all 0.5s ease;
+
+  }
+
+
+
+  .social-links a:hover {
+
+      background: #fff;
+
+      color: var(--exDark);
+
+  }
+
+
+
+  .footer span {
+
+      margin-top: 1rem;
+
+      display: block;
+
+      font-family: var(--Playfair);
+
+      letter-spacing: 2px;
+
+  }
+
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+
+
+    <header>
+
+
+
+        <div class="banner">
+
+
+
+            <div class="container">
+
+                <h1 class="banner-title">
+
+                    <span>Art.</span> Design Blog
+
+                </h1>
+
+                <p>everything that you want to know about art & design</p>
+
+                <form action="@Url.Action("Search", "Reader")" method="get">
+                    <input type="text" name="query" placeholder="Search blog posts..." class="search-input" />
+                    <button type="submit" class="btn btn-success"><i class="bi bi-search">Search</i></button>
+                </form>
+                
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="title">
+
+        <h2>Recent Arts & Designs</h2>
+
+
+
+    </div>
+
+    
+<form method="get" action="@Url.Action("Index")" class="form-inline">
+    <center>
+        <div class="form-group">
+           
+            @Html.DropDownList("selectedCategory", (SelectList)ViewBag.CategoryList, "All Categories", new { @class = "form-control", @id = "categoryDropdown" })
+        </div>
+        <br/>
+
+        <button type="submit" class="btn btn-outline-danger">Filter</button>
+    </center>
+</form>
+    <br />
+
+    <div class="post-container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 20px;">
+        @foreach (var post in Model)
+        {
+            <div class="post-item" style="border: 1px solid #ccc; padding: 20px; border-radius: 10px; transition: transform 0.3s ease; box-shadow: 0px 4px 8px rgba(0,0,0,0.1);">
+                <h2 style="font-size: 1.5rem; color: #333;">@post.Title</h2>
+                <p style="color: #555;">By @post.Author.FirstName @post.Author.LastName</p>
+                <p style="color: #777; font-size: 0.9rem;">Created on: @post.CreatedAt.ToString("MMMM dd, yyyy")</p>
+                <a href="@Url.Action("Details", new { id = post.Id })" style="display: inline-block; padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 5px; transition: background-color 0.3s ease;">
+                    Read More
+                </a>
+            </div>
+        }
+    </div>
+
+    <script>
+        const postItems = document.querySelectorAll('.post-item');
+
+        postItems.forEach(item => {
+            item.addEventListener('mouseover', () => {
+                item.style.transform = 'translateY(-10px)';
+                item.style.boxShadow = '0px 8px 16px rgba(0,0,0,0.2)';
+            });
+
+            item.addEventListener('mouseout', () => {
+                item.style.transform = 'translateY(0)';
+                item.style.boxShadow = '0px 4px 8px rgba(0,0,0,0.1)';
+            });
+        });</script>
+
+</body>
+
+</html>
+

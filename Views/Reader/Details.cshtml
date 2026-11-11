@@ -1,0 +1,328 @@
+﻿@model BlogDemo.Models.Post
+
+@{
+    ViewBag.Title = Model.Title;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        h2 {
+            color: #007bff;
+        }
+
+        .post-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+            .post-info p {
+                margin: 0;
+            }
+
+        .post-content {
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-actions {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .post-actions .btn {
+                border: none;
+                padding: 10px 20px;
+                border-radius: 8px;
+                cursor: pointer;
+                color: #fff;
+                font-size: 16px;
+            }
+
+        .like-btn {
+            background-color: #28a745;
+        }
+
+            .like-btn.liked {
+                background-color: #218838;
+            }
+
+        .comment-btn {
+            background-color: #007bff;
+        }
+
+            .comment-btn:hover {
+                background-color: #0056b3;
+            }
+
+        .share-btn {
+            background-color: #ffc107;
+        }
+
+            .share-btn:hover {
+                background-color: #e0a800;
+            }
+
+        .collapse {
+            margin-top: 20px;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            border-radius: 8px;
+        }
+
+        .comments-section {
+            padding: 10px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+            .comments-section ul {
+                padding-left: 0;
+            }
+
+            .comments-section li {
+                margin-bottom: 10px;
+            }
+
+            .comments-section p {
+                margin: 0;
+            }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: #fff;
+        }
+
+            .btn-secondary:hover {
+                background-color: #5a6268;
+            }
+
+        .God {
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>@Model.Title</h2>
+
+    <div class="post-info">
+        <p class="text-left"><strong>Author:</strong> @Model.Author.FirstName @Model.Author.LastName</p>
+        <p class="text-right"><strong>Created At:</strong> @Model.CreatedAt.ToString("MMM d, yyyy @ h:mm tt")</p>
+        <p class="text-right"><strong>Updated At:</strong> @Model.UpdatedAt.ToString("MMM d, yyyy @ h:mm tt")</p>
+    </div>
+
+    <div class="post-content">
+        <center><h3 style="text-align:center" class="btn btn-danger">Content</h3></center>
+        <p>@Model.Content</p>
+    </div>
+
+
+    <!-- Container for the three divs -->
+    <div style="display: flex; justify-content: space-between;">
+        <!-- First div (left) -->
+        <div style="flex: 1; text-align: left;">
+
+            <!-- Like Button -->
+            @using (Html.BeginForm("LikePost", "Reader", FormMethod.Post, new { @class = "like-form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("PostId", Model.Id)
+                <button type="submit" class="btn like-btn" id="likeBtn" title="Like">
+                    <i class="fa fa-thumbs-up"></i> Like
+                </button>
+            }
+
+            <br />
+            <!-- like count-->
+            <div class="post-likes">
+                <h4 class="God">@Model.Likes.Count Likes</h4>
+
+            </div>
+        </div>
+        <!-- Second div (center) -->
+        <div style="flex: 1; text-align: center;">
+            <!-- Comment Button -->
+            @using (Html.BeginForm("AddComment", "Reader", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("PostId", Model.Id)
+
+                <center>
+                    <div class="form-group">
+                        @Html.Label("", new { @class = "control-label" })
+                        @Html.TextBox("Content", String.Empty, new { @class = "form-control", rows = 3, Placeholder = "Write yur comment here....." })
+                        @Html.ValidationMessage("Content", "", new { @class = "text-danger" })
+                    </div>
+                </center>
+                <br />
+                <button type="submit" class="btn comment-btn" data-toggle="collapse" data-target="#commentSection" aria-expanded="false" aria-controls="commentSection">
+                    <i class="fa fa-comment"></i> Comment
+                </button>
+
+            }
+        </div>
+
+        <!-- Third div (right) -->
+        <div style="flex: 1; text-align: right;">
+            @using (Html.BeginForm("SharePost", "Reader", FormMethod.Post, new { @class = "like-form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("PostId", Model.Id)
+                <button type="submit" class="btn share-btn" id="shareBtn" onclick="copyToClipboard()" title="Share">
+                    <i class="fa fa-share"></i> Share
+                </button>
+            }
+
+            <br />
+            <!-- like count-->
+            <div class="post-likes">
+                <h4 class="God">@Model.Shares.Count Shares</h4>
+
+            </div>
+
+            <!-- Share notification -->
+            <span id="shareNotification" style="display:none; color: green;">Copied!</span>
+
+            
+
+        </div>
+    </div>
+
+
+
+    <div>
+        <center>
+            <div class="comments-section" styel="width:100%; margin-top:20px">
+                <h3 style="text-align:center">Comments</h3>
+                @if (Model.Comments.Any())
+                {
+                    <ul class="list-unstyled">
+                        @foreach (var comment in Model.Comments)
+                        {
+                            <li style="padding:10px; border-bottom:1px solid #ddd; ">
+                                <p><strong>@comment.User.FirstName @comment.User.LastName:</strong> @comment.Content</p>
+                                <p><em> @comment.CreatedAt.ToString("MMM d, yyyy @ h:mm tt")</em></p>
+
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    using (Html.BeginForm("DeleteComment", "Reader", FormMethod.Post, new { style = "display:inline;" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        @Html.Hidden("CommentId", comment.Id)
+                                        @Html.Hidden("PostId", Model.Id)
+                                        <button type="submit" class="btn btn-dang btn-sm" onclick="return confirm('Are you sure you want to delete this comment?');">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    }
+                                }
+
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p style="text-align:center">No comments yet.</p>
+                }
+            </div>
+        </center>
+    </div>
+
+    <div style="align-content:center; align-items:center;text-align:center">
+        <p>@Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })</p>
+    </div>
+
+
+    <!-- JavaScript for Bootstrap Collapse and Share Button -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    </script>
+    <script>
+        $(document).ready(function () {
+            // Toggle Like Button Color
+            $('#likeBtn').on('click', function () {
+                $(this).toggleClass('liked');
+            });
+
+            // Share Button Copy URL to Clipboard
+            $('#shareBtn').on('click', function () {
+                var postUrl = window.location.href;
+                navigator.clipboard.writeText(postUrl).then(function () {
+                    alert('URL copied to clipboard: ' + postUrl);
+                }, function (err) {
+                    console.error('Failed to copy URL: ', err);
+                });
+            });
+        });
+
+
+        $(document).ready(function () {
+            // Initialize Bootstrap Collapse
+            $('#commentSection').collapse({
+                toggle: false // Ensure it doesn't toggle on page load
+            });
+
+            // Handle Comment Button Click
+            $('.comment-btn').on('click', function () {
+                $('#commentSection').collapse('toggle');
+            });
+        });
+
+    </script>
+
+    <script>
+    function copyToClipboard() {
+        const postUrl = window.location.href;
+        navigator.clipboard.writeText(postUrl).then(function() {
+            document.getElementById('shareNotification').style.display = 'inline';
+            setTimeout(function() {
+                document.getElementById('shareNotification').style.display = 'none';
+            }, 2000);
+
+            // Make an AJAX call to update the share count in the database
+            $.ajax({
+                url: '@Url.Action("SharePost", "Reader")',
+                type: 'POST',
+                data: { postId: @Model.Id },
+                success: function(response) {
+                    console.log('Share count updated');
+                },
+                error: function(error) {
+                    console.error('Error updating share count', error);
+                }
+            });
+        });
+    }
+    </script>
+
+
+
+</body>
+</html>

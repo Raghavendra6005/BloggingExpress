@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Your Blog Name</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .job-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .job-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            }
+
+            .job-card::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(52,152,219,0.1) 0%, rgba(52,152,219,0) 70%);
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .job-card:hover::before {
+                opacity: 1;
+            }
+
+        .job-title {
+            font-size: 1.5em;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .job-type {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: #ffffff;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .job-description {
+            margin-bottom: 20px;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+            .apply-btn:hover {
+                background-color: #2980b9;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Join Our Team</h1>
+
+        <div class="intro">
+            <p>At BlogingExpress, we're always on the lookout for passionate, creative individuals to join our growing team. If you're excited about shaping the future of digital content and working in a dynamic, innovative environment, we want to hear from you!</p>
+        </div>
+
+        <div class="job-grid">
+            <div class="job-card">
+                <h2 class="job-title">Senior Content Writer</h2>
+                <span class="job-type">Full-time</span>
+                <div class="job-description">
+                    <p>We're seeking an experienced content writer to create engaging, informative articles on technology and innovation. The ideal candidate has a strong portfolio of published work and a keen interest in emerging tech trends.</p>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <h2 class="job-title">Social Media Manager</h2>
+                <span class="job-type">Full-time</span>
+                <div class="job-description">
+                    <p>We're looking for a creative and data-driven social media manager to grow our online presence and engage with our community across various platforms. Experience in content creation and analytics is a must.</p>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <h2 class="job-title">UI/UX Designer</h2>
+                <span class="job-type">Contract</span>
+                <div class="job-description">
+                    <p>Join our design team to create intuitive, beautiful user interfaces for our digital platforms. We're seeking a designer with a strong portfolio showcasing web and mobile app designs, and experience with user research.</p>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <h2 class="job-title">SEO Specialist</h2>
+                <span class="job-type">Part-time</span>
+                <div class="job-description">
+                    <p>Help increase our organic reach by optimizing our content for search engines. The ideal candidate has a proven track record of improving search rankings and staying up-to-date with the latest SEO trends and best practices.</p>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+            <div class="job-card">
+                <h2 class="job-title">Senior Developer</h2>
+                <span class="job-type">Full-time</span>
+                <div class="job-description">
+                    <p>Excellent coding and digital development abilities. The confidence to express ideas as part of a creative team. A clear and genuine interest in technological trends. The ability to meet deadlines and think strategically.</p>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+has context menu

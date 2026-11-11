@@ -1,0 +1,44 @@
+﻿@model BlogDemo.Models.Post
+
+@{
+    ViewBag.Title = "Post Details";
+}
+
+<h2>@Model.Title</h2>
+
+<div>
+    <p>@Model.Content</p>
+    <p><strong>Author:</strong> @Model.Author.UserName</p>
+    <p><strong>Created At:</strong> @Model.CreatedAt</p>
+    <p><strong>Updated At:</strong> @Model.UpdatedAt</p>
+
+    @if (Model.Comments != null && Model.Comments.Any())
+    {
+        <h4>Comments</h4>
+        <ul>
+            @foreach (var comment in Model.Comments)
+            {
+                <li>
+                    <strong>@comment.User.UserName:</strong> @comment.Content
+                    <small>@comment.CreatedAt</small>
+                </li>
+            }
+        </ul>
+    }
+
+    @*@if (User.Identity.IsAuthenticated)
+    {
+        @using (Html.BeginForm("AddComment", "Post", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("PostId", Model.Id)
+            <div class="form-group">
+                @Html.TextArea("Content", null, new { @class = "form-control", placeholder = "Add a comment..." })
+            </div>
+            <button type="submit" class="btn btn-primary">Add Comment</button>
+        }
+    }*@
+    <p>
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</div>

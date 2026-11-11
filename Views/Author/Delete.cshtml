@@ -1,0 +1,32 @@
+﻿@model BlogDemo.Models.Post
+
+@{
+    ViewBag.Title = "Delete Post";
+}
+
+<h2>Delete Post</h2>
+
+<div>
+    <h4>Are you sure you want to delete this post?</h4>
+    <div>
+        <h5>@Model.Title</h5>
+        <div>
+            <p>Created At: @Model.CreatedAt</p>
+            <p>Updated At: @Model.UpdatedAt</p>
+        </div>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        
+        @Html.HiddenFor(model => model.Id)
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-danger">Delete</button>
+                @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+    }
+</div>

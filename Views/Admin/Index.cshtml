@@ -1,0 +1,124 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        .admin-container {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .admin-content {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .admin-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+            .admin-title::after {
+                content: '';
+                display: block;
+                width: 50px;
+                height: 4px;
+                background-color: #3498db;
+                margin: 10px auto;
+            }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dashboard-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+            .dashboard-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-button {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+            .card-button:hover {
+                background-color: #2980b9;
+            }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-content">
+            <h1 class="admin-title">@ViewBag.Title</h1>
+            <div class="admin-grid">
+                <div class="dashboard-card">
+                    <i class="fas fa-users card-icon"></i>
+                    <h3 class="card-title">Manage Users</h3>
+                    <p class="card-description">View, edit, and delete user accounts. Manage permissions and roles.</p>
+                    <a href="@Url.Action("ManageUsers", "Admin")" class="card-button">Go to Manage Users</a>
+                </div>
+                <div class="dashboard-card">
+                    <i class="fas fa-file-alt card-icon"></i>
+                    <h3 class="card-title">Manage Posts</h3>
+                    <p class="card-description">View, edit, and delete all posts. Moderate content and manage categories.</p>
+                    <a href="@Url.Action("ManagePosts", "Admin")" class="card-button">Go to Manage Posts</a>
+                </div>
+                
+                <div class="dashboard-card">
+                    <i class="fas fa-cog card-icon"></i>
+                    <h3 class="card-title">Site Settings</h3>
+                    <p class="card-description">Configure global site settings, themes, and preferences.</p>
+                    <a href="@Url.Action("SiteSettings", "Admin")" class="card-button">Go to Site Settings</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+has context menu

@@ -1,0 +1,39 @@
+﻿@model IEnumerable<BlogDemo.Models.Post>
+
+@{
+    ViewBag.Title = "Manage Posts";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var post in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => post.Title)</td>
+                <td>@Html.DisplayFor(modelItem => post.Author.FirstName) @Html.DisplayFor(modelItem => post.Author.LastName)</td>
+                <td>@Html.DisplayFor(modelItem => post.CreatedAt)</td>
+                <td>@Html.DisplayFor(modelItem => post.UpdatedAt)</td>
+                
+                @*<td>@Html.DisplayFor(modelItem => post.IsPublished ? "Yes" : "No")</td>*@
+                <td>
+                    
+                    @*@Html.ActionLink("Edit", "Edit", new { id=post.Id }, new { @class = "btn btn-warning btn-sm" })*@
+                    @Html.ActionLink("Delete", "Delete","Post", new { id = post.Id }, new { @class = "btn btn-danger btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>@Html.ActionLink("Back to Dashboard", "Index", "Admin", new { }, new { @class = "btn btn-secondary" })</p>

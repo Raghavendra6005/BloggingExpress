@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="
+https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css
+">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        <style >
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .footer {
+            background-color: #1a1a2e;
+            color: #ffffff;
+            padding: 4rem 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-section {
+            flex: 1;
+            margin: 1rem;
+            min-width: 200px;
+        }
+
+            .footer-section h3 {
+                color: #16db93;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                position: relative;
+            }
+
+                .footer-section h3::after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    bottom: -5px;
+                    width: 30px;
+                    height: 2px;
+                    background-color: #16db93;
+                    transition: width 0.3s ease;
+                }
+
+            .footer-section:hover h3::after {
+                width: 50px;
+            }
+
+            .footer-section p {
+                line-height: 1.6;
+            }
+
+        .footer-links a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+            .footer-links a:hover {
+                color: #16db93;
+                transform: translateX(5px);
+            }
+
+        .social-icons a {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background-color: #ffffff;
+            color: #1a1a2e;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 0.5rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+            .social-icons a:hover {
+                background-color: #16db93;
+                transform: translateY(-3px);
+            }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+            .contact-info i {
+                margin-right: 10px;
+                color: #16db93;
+            }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 1rem;
+        }
+
+            .newsletter-form input {
+                flex-grow: 1;
+                padding: 0.5rem;
+                border: none;
+                border-radius: 4px 0 0 4px;
+            }
+
+            .newsletter-form button {
+                background-color: #16db93;
+                color: #ffffff;
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 0 4px 4px 0;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+            }
+
+                .newsletter-form button:hover {
+                    background-color: #13c27f;
+                }
+
+        .footer-bottom {
+            background-color: #0f0f1b;
+            color: #ffffff;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+    </style>
+    </style>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("BloggingExpress", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Home", "Index", "Reader", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("About", "About", "Info", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Info", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("FAQ's", "FAQ", "Info", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Privacy", "Privacy", "Info", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>We are passionate about creating engaging content and building a community of avid readers. Join us on this exciting journey of discovery and inspiration.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a>@Html.ActionLink("Home", "Index", "Reader", new { area = "" }, new { @class = "nav-link" })</a>
+                        <a>@Html.ActionLink("About Us", "About", "Info", new { area = "" }, new { @class = "nav-link" })</a>
+                        <a>@Html.ActionLink("Contact Us", "Contact", "Info", new { area = "" }, new { @class = "nav-link" })</a>
+                        <a>@Html.ActionLink("FAQ's", "FAQ", "Info", new { area = "" }, new { @class = "nav-link" })</a>
+                        <a>@Html.ActionLink("Privacy Policy", "Privacy", "Info", new { area = "" }, new { @class = "nav-link" })</a>
+                        <a>@Html.ActionLink("Careers", "Career", "Info", new { area = "" }, new { @class = "nav-link" })</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p></p>
+                        <p>Hyderabad,India</p>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <p>+1 (123) 456-7890</p>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@BlogingExpress.com</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates and exclusive content.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit"><i class="bi bi-search"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BlogingExpress All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
